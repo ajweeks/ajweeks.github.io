@@ -97,8 +97,13 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("CNAME");
     eleventyConfig.addPassthroughCopy("robots.txt");
     eleventyConfig.addPassthroughCopy("logo.ico");
-    // Small 16/32/48px icon generated from logo.ico (270KB, kept for old links).
-    eleventyConfig.addPassthroughCopy("favicon.ico");
+    // Site icons live in assets/logo/ (also served there); the ones browsers
+    // request by convention are copied to the site root.
+    eleventyConfig.addPassthroughCopy({
+        "assets/logo/favicon-lines.ico": "favicon.ico",
+        "assets/logo/favicon-lines.svg": "favicon.svg",
+        "assets/logo/favicon-lines-180.png": "favicon-180.png",
+    });
     eleventyConfig.addPassthroughCopy("utterly-privacy-policy.html");
     eleventyConfig.addPassthroughCopy("src/arena/**");
     eleventyConfig.addPassthroughCopy("src/SwingBolt/Build");
