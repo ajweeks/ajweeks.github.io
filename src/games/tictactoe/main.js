@@ -118,26 +118,16 @@ var Board = (function () {
         if (gamewinner && gamewinner !== '') {
             Game.over = true;
             Board.playableArea = -1;
-            createPopup('gameover');
+            createPopup('gameover', gamewinner);
         }
     };
     Board.getBoardWinState = function (tiles) {
-        if (tiles[0] && tiles[0] === tiles[1] && tiles[1] === tiles[2])
-            return tiles[0];
-        if (tiles[3] && tiles[3] === tiles[4] && tiles[4] === tiles[5])
-            return tiles[3];
-        if (tiles[6] && tiles[6] === tiles[7] && tiles[7] === tiles[8])
-            return tiles[6];
-        if (tiles[0] && tiles[0] === tiles[3] && tiles[3] === tiles[6])
-            return tiles[0];
-        if (tiles[1] && tiles[1] === tiles[4] && tiles[4] === tiles[7])
-            return tiles[1];
-        if (tiles[2] && tiles[2] === tiles[5] && tiles[5] === tiles[8])
-            return tiles[2];
-        if (tiles[0] && tiles[0] === tiles[4] && tiles[4] === tiles[8])
-            return tiles[0];
-        if (tiles[2] && tiles[2] === tiles[4] && tiles[4] === tiles[6])
-            return tiles[2];
+        var lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+        for (var l = 0; l < lines.length; l++) {
+            var a = tiles[lines[l][0]];
+            if ((a === 'X' || a === 'O') && a === tiles[lines[l][1]] && a === tiles[lines[l][2]])
+                return a;
+        }
         if (tiles[0] && tiles[1] && tiles[2] && tiles[3] && tiles[4]
             && tiles[5] && tiles[6] && tiles[7] && tiles[8])
             return 't';
@@ -264,7 +254,9 @@ var AI = (function () {
         Board.tiles[nextPlay.board][nextPlay.pos] = Board.playerTurn;
         Board.toggleTurns();
         Board.checkForBoardWinners();
-        if (Board.winStates[nextPlay.pos])
+        if (Game.over)
+            ;
+        else if (Board.winStates[nextPlay.pos])
             Board.playableArea = 10;
         else
             Board.playableArea = nextPlay.pos;
@@ -388,7 +380,7 @@ var AI = (function () {
     };
     return AI;
 })();
-function createPopup(type) {
+function createPopup(type, winner) {
     switch (type) {
         case 'newgame':
             var str = '<h2>New Game</h2>' +
@@ -417,7 +409,7 @@ function createPopup(type) {
             break;
         case 'gameover':
             var str = '<h2>Game Over!</h2>' +
-                '<h4>Winner: ' + Board.playerTurn + '</h4>' +
+                '<h4>' + (winner === 't' ? 'Draw' : 'Winner: ' + winner) + '</h4>' +
                 '<div class="button" onclick="clearPopup(); createPopup(\'newgame\');">New Game</div>' +
                 '<div class="button" onclick="clearPopup();">Close</div>';
             showPopup(str);
