@@ -705,13 +705,22 @@ body.sitemap .post-list li {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Raise the ref without affecting line box height: no vertical-align: super on
+   the <sup>, and negative vertical margins collapse the bubble's margin box. */
+sup:has(> .footnote-ref) {
+  vertical-align: baseline;
+  line-height: 0;
+  position: relative;
+  top: -0.4em;
+}
+
 .footnote-ref {
   color: var(--text-color);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.7rem;
   vertical-align: baseline;
-  margin: 0 2px;
+  margin: -1em 2px;
   display: inline-block;
   width: 16px;
   height: 16px;
