@@ -80,6 +80,13 @@ module.exports = function (eleventyConfig) {
         if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") return false;
     });
 
+    // Unlisted: posts with `unlisted: true` are built and reachable by URL, but
+    // kept out of every collection (front page, writings lists, feed, sitemaps,
+    // prev/next links) and marked noindex in base.njk.
+    eleventyConfig.addPreprocessor("unlisted", "*", (data) => {
+        if (data.unlisted) data.eleventyExcludeFromCollections = true;
+    });
+
     // Newest-first, translation-deduped post lists for the writings pages and feed.
     eleventyConfig.addCollection("writings", (api) =>
         dedupeTranslations(api.getFilteredByTag("post")).filter(isNewPost).reverse());

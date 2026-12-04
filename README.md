@@ -50,6 +50,8 @@ Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site a
 
 Add `draft: true` to a post's front matter to keep it out of `npm run build` (the page, the writings lists, the feed and the sitemap). Drafts still render under `npm run start`.
 
+To share a post by link before announcing it, use `unlisted: true` instead: the page is built and deployed at its normal URL (with `noindex`), but it is left out of every collection (front page, writings lists, feed, sitemaps, prev/next links). Remove the flag to publish it.
+
 ### Link preview images
 
 To give a post a large preview card when shared (X, LinkedIn, Slack, Discord, ...), add to its front matter:
