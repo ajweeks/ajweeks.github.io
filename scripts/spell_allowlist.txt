@@ -13,3 +13,25 @@ sais
 href
 noopener
 
+
+# Canadian spellings
+behaviour
+behaviours
+centre
+centres
+colour
+colours
+coloured
+defence
+defences
+favour
+favourite
+fibre
+greyscale
+labour
+licence
+licences
+neighbour
+neighbours
+neighbourhood
+neighbouring

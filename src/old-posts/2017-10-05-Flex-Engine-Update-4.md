@@ -19,7 +19,7 @@ I started off the full-time period by finishing the final bits of deferred shadi
 
 While this comparison is slightly exaggerated since the textures were authored using the PBR workflow, one clearly looks more like a rusted iron ball.
 
-After that was implemented in both OpenGL and Vulkan, I moved on to adding support for a feature commonly associated with PBR – Image Based Lighting, or IBL. It is an attempt to take into account the environment’s effect on an object’s final color. It adds a great deal of realism and it really makes PBR shine.
+After that was implemented in both OpenGL and Vulkan, I moved on to adding support for a feature commonly associated with PBR – Image Based Lighting, or IBL. It is an attempt to take into account the environment’s effect on an object’s final colour. It adds a great deal of realism and it really makes PBR shine.
 
 <a data-fancybox="gallery" href="/assets/img/flex-engine-12.webp"><img src="/assets/img/flex-engine-12.webp" width="100%"></a>
 <span class="caption">Progress on IBL (not quite there yet)</span>

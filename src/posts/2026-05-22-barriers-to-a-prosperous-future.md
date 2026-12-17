@@ -43,7 +43,7 @@ For the above reasons, there is a real chance that AI systems with human-level c
 
 ### Mitigations
 
-In order to strengthen our defenses against these risks, we will need to devote historic amounts of capital and effort in the coming years. We will need thorough and continuous measurement of our reliance on AI systems to have metrics to guide discourse and to use as a basis for enacting critical policy. Additionally, we will need to conduct research on how we can use AI systems in a sustainable way that benefits us in the long run.
+In order to strengthen our defences against these risks, we will need to devote historic amounts of capital and effort in the coming years. We will need thorough and continuous measurement of our reliance on AI systems to have metrics to guide discourse and to use as a basis for enacting critical policy. Additionally, we will need to conduct research on how we can use AI systems in a sustainable way that benefits us in the long run.
 
 To this end, we greatly need more research organizations like Epoch AI, [measuring and forecasting AI progress](https://epoch.ai/blog), and METR, conducting in-depth research such as that described in their [Frontier Risk Report](https://metr.org/blog/2026-05-19-frontier-risk-report). Crucially, we additionally need much more research examining the usage and impact of AI on all parts of society, such as the [Anthropic Economic Index](https://www.anthropic.com/research/economic-index-primitives), communicated widely.
 

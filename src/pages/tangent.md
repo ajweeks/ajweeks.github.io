@@ -17,7 +17,7 @@ Tangent is a single-player racing game I made in about **one week**. It utilizes
  - Realtime **Bézier curve-based level generation** utilizing the geometry shader stage
  - Custom post-processing effects:
    + **Bloom** - Multi-pass Gaussian blur, then a high pass filter, followed by a combination pass <i class="icon fa fa-github" aria-hidden="true" style="color: #222"></i> [shader code](https://gist.github.com/ajweeks/dac6bbe182a5ae33b07d3e07f1bbd7a4)
-   + **Grayscale** (seen in pause menu) <i class="icon fa fa-github" aria-hidden="true" style="color: #222"></i> [shader code](https://gist.github.com/ajweeks/cb00bd2ce0b3fb2d5dc70d95d8924f03)
+   + **Greyscale** (seen in pause menu) <i class="icon fa fa-github" aria-hidden="true" style="color: #222"></i> [shader code](https://gist.github.com/ajweeks/cb00bd2ce0b3fb2d5dc70d95d8924f03)
  - Exploding player mesh on collision
 
 

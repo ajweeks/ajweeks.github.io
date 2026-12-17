@@ -61,7 +61,7 @@ Flex Engine is a personal game engine I began work on in February 2017. I use it
 
 See more screenshots <a class="underline" href="https://github.com/ajweeks/FlexEngine/tree/development/FlexEngine/screenshots">here</a>
 
-## Acknowledgments
+## Acknowledgements
 A huge thank you must be given to the following individuals and organizations for their incredibly useful resources:
  - Baldur Karlsson of <a class="underline" href="https://github.com/baldurk/renderdoc">github.com/baldurk/renderdoc</a>
  - Alexander Overvoorde of <a class="underline" href="https://vulkan-tutorial.com">vulkan-tutorial.com</a>
