@@ -712,6 +712,37 @@ sup:has(> .footnote-ref) {
   line-height: 0;
   position: relative;
   top: -0.4em;
+/* Section separator: three strokes from the AW mark between two stone hairlines,
+   ~106px wide. Markdown `---` renders as <hr class="section-break"> (see
+   markdownItSectionBreak in .eleventy.js); raw <hr>s in post bodies get it too.
+   The footnotes' <hr class="footnotes-sep"> keeps its plain rule. */
+.section-break,
+.post-content hr:not(.footnotes-sep) {
+  --sep-strokes: url("/assets/img/separator-strokes.svg");
+  --sep-rule-color: #a39a8c; /* stone */
+  --sep-rule-length: 34px;
+  --sep-gap: 8px; /* hairline to strokes */
+  --sep-height: 14px; /* stroke height; width follows */
+  --sep-strokes-width: calc(var(--sep-height) * 1.5355);
+
+  display: block;
+  border: 0;
+  padding: 0;
+  height: var(--sep-height);
+  width: calc(2 * (var(--sep-rule-length) + var(--sep-gap)) + var(--sep-strokes-width));
+  max-width: 100%;
+  margin: 3.5rem auto;
+  background:
+    var(--sep-strokes) center / var(--sep-strokes-width) var(--sep-height) no-repeat,
+    linear-gradient(var(--sep-rule-color), var(--sep-rule-color)) left center / var(--sep-rule-length) 1px no-repeat,
+    linear-gradient(var(--sep-rule-color), var(--sep-rule-color)) right center / var(--sep-rule-length) 1px no-repeat;
+}
+
+[data-theme="dark"] .section-break,
+[data-theme="dark"] .post-content hr:not(.footnotes-sep) {
+  --sep-strokes: url("/assets/img/separator-strokes-dark.svg");
+}
+
 }
 
 .footnote-ref {

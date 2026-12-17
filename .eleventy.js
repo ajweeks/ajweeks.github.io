@@ -39,6 +39,16 @@ function markdownItFootnoteStyle(md) {
     };
 }
 
+// Markdown thematic breaks (`---`, `***`, `___` on their own line) render as
+// the site's section separator. The footnotes plugin's own <hr class="footnotes-sep">
+// is emitted by a different rule and is unaffected.
+function markdownItSectionBreak(md) {
+    md.renderer.rules.hr = (tokens, idx, options, env, slf) => {
+        tokens[idx].attrJoin("class", "section-break");
+        return slf.renderToken(tokens, idx, options);
+    };
+}
+
 // Posts dated before this year are listed on /old-writings/ rather than
 // /writings/ and the feed, and prev/next links don't cross the boundary.
 const NEW_WRITINGS_YEAR = 2026;
@@ -331,7 +341,8 @@ module.exports = function (eleventyConfig) {
     const md = markdownIt({ html: true, linkify: true })
         .use(markdownItFootnote)
         .use(markdownItFootnoteStyle)
-        .use(markdownItEmDash);
+        .use(markdownItEmDash)
+        .use(markdownItSectionBreak);
 
     // Links to these hosts open in the same tab; everything else gets target="_blank".
     md.use(markdownitExternalLink, {
