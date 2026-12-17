@@ -8,8 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "start": "eleventy --serve --port 8081",
-    "build": "eleventy",
+    "start": "eleventy --serve --port 8081",    "build": "eleventy",
     "check:posts": ".venv/bin/python scripts/check_posts.py",
     "check:posts:fast": ".venv/bin/python scripts/check_posts.py --skip-links",
     "check:posts:links": ".venv/bin/python scripts/check_posts.py --skip-spelling",

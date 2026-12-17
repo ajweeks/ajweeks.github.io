@@ -157,9 +157,9 @@ module.exports = function (eleventyConfig) {
         "eot", "json", "txt", "obj", "mtl",
         "glb", "gltf", "bin", "data", "wasm",
     ];
-    for (const ext of gameAssetExts) {
-        eleventyConfig.addPassthroughCopy(`src/games/**/*.${ext}`);
-    }
+    // One brace glob rather than one per extension: each glob walks the whole
+    // games tree, which dominated build time on a slow (WSL /mnt/c) file system.
+    eleventyConfig.addPassthroughCopy(`src/games/**/*.{${gameAssetExts.join(",")}}`);
 
     // Date filters: display ("May 22, 2026"), month + year ("May 2026"), and
     // machine-readable ISO date for <time datetime>.

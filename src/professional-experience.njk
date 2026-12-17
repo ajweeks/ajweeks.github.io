@@ -7,7 +7,7 @@ permalink: /professional-experience/
 <h1>Professional Experience</h1>
 
 <ul class="experience-list">
-  {% for exp in collections.experience | reverse %}
+  {% for exp in collections.experience | sort(true, false, "data.period") %}
   <li>
     <a href="{{ exp.url }}" class="experience-item">
       <span class="exp-title">{{ exp.data.title }}</span>

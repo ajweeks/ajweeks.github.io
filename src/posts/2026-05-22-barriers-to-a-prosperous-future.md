@@ -2,6 +2,7 @@
 layout: post.njk
 title: "Barriers to a Prosperous Future"
 date: 2026-05-22
+permalink: /posts/barriers-to-a-prosperous-future/
 lang: en
 tags:
   - post
