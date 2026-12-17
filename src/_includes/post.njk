@@ -7,7 +7,10 @@ layout: base.njk
 <article lang="{{ lang or 'en' }}">
   <header>
     <h1>{{ title }}</h1>
-    <time class="post-meta" datetime="{{ date | dateISO }}">{{ date | postDate }}</time>
+    <div class="post-meta-row">
+      <time class="post-meta" datetime="{{ date | dateISO }}">{{ date | postDate }}</time>
+      <span class="post-meta">{{ content | readingMinutes }} min read</span>
+    </div>
     {% if translations.length > 1 %}
       <p class="post-translations">
         Available in:

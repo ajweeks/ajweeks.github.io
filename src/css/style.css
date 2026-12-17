@@ -68,6 +68,7 @@
   /* Text colours meet WCAG AA contrast (4.5:1) against --bg-color. */
   --link-color: #417084;
   --link-color-hover: #518ca5;
+  --link-visited-color: #5b6788;
   --subdued-link-color: #6a6a6a;
   --subdued-link-color-hover: #9f9f9f;
   --footer-link-color: #666;
@@ -92,6 +93,7 @@
   --text-color: #edece6;
   --link-color: #92c6df;
   --link-color-hover: #add8ec;
+  --link-visited-color: #a9b6dc;
   --subdued-link-color: #888888;
   --subdued-link-color-hover: #747474;
   --footer-link-color: #b8b8b8;
@@ -297,6 +299,14 @@ a {
 }
 
 a:hover {
+  color: var(--link-color-hover);
+}
+
+.post-content a:not([class]):visited {
+  color: var(--link-visited-color);
+}
+
+.post-content a:not([class]):visited:hover {
   color: var(--link-color-hover);
 }
 
@@ -634,6 +644,28 @@ footer {
   font-family: var(--font-family-ui);
 }
 
+/* The site-wide `header` rule is a flex row; the post header stacks instead. */
+article > header {
+  display: block;
+}
+
+/* Date and reading time below the post title, at opposite edges. */
+.post-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-unit);
+  margin-top: calc(var(--space-unit) * 2.5);
+}
+
+article > header h1 {
+  margin-bottom: 0;
+}
+
+/* Less space under the site header on post pages. */
+body > header:has(+ main > article .post-meta-row) {
+  margin-bottom: calc(var(--space-unit) * 4);
+}
+
 .post-translations {
   margin-top: calc(var(--space-unit) * 1);
   font-family: var(--font-family-ui);
@@ -680,6 +712,37 @@ body.sitemap .post-list li {
   color: var(--subdued-link-color);
 }
 
+/* Section separator: three strokes from the AW mark between two stone hairlines,
+   ~106px wide. Markdown `---` renders as <hr class="section-break"> (see
+   markdownItSectionBreak in .eleventy.js); raw <hr>s in post bodies get it too.
+   The footnotes' <hr class="footnotes-sep"> keeps its plain rule. */
+.section-break,
+.post-content hr:not(.footnotes-sep) {
+  --sep-strokes: url("/assets/img/separator-strokes.svg");
+  --sep-rule-color: #a39a8c; /* stone */
+  --sep-rule-length: 34px;
+  --sep-gap: 8px; /* hairline to strokes */
+  --sep-height: 14px; /* stroke height; width follows */
+  --sep-strokes-width: calc(var(--sep-height) * 1.5355);
+
+  display: block;
+  border: 0;
+  padding: 0;
+  height: var(--sep-height);
+  width: calc(2 * (var(--sep-rule-length) + var(--sep-gap)) + var(--sep-strokes-width));
+  max-width: 100%;
+  margin: 3.5rem auto;
+  background:
+    var(--sep-strokes) center / var(--sep-strokes-width) var(--sep-height) no-repeat,
+    linear-gradient(var(--sep-rule-color), var(--sep-rule-color)) left center / var(--sep-rule-length) 1px no-repeat,
+    linear-gradient(var(--sep-rule-color), var(--sep-rule-color)) right center / var(--sep-rule-length) 1px no-repeat;
+}
+
+[data-theme="dark"] .section-break,
+[data-theme="dark"] .post-content hr:not(.footnotes-sep) {
+  --sep-strokes: url("/assets/img/separator-strokes-dark.svg");
+}
+
 .footnotes-list {
   list-style-type: none;
   padding: 0;
@@ -712,37 +775,6 @@ sup:has(> .footnote-ref) {
   line-height: 0;
   position: relative;
   top: -0.4em;
-/* Section separator: three strokes from the AW mark between two stone hairlines,
-   ~106px wide. Markdown `---` renders as <hr class="section-break"> (see
-   markdownItSectionBreak in .eleventy.js); raw <hr>s in post bodies get it too.
-   The footnotes' <hr class="footnotes-sep"> keeps its plain rule. */
-.section-break,
-.post-content hr:not(.footnotes-sep) {
-  --sep-strokes: url("/assets/img/separator-strokes.svg");
-  --sep-rule-color: #a39a8c; /* stone */
-  --sep-rule-length: 34px;
-  --sep-gap: 8px; /* hairline to strokes */
-  --sep-height: 14px; /* stroke height; width follows */
-  --sep-strokes-width: calc(var(--sep-height) * 1.5355);
-
-  display: block;
-  border: 0;
-  padding: 0;
-  height: var(--sep-height);
-  width: calc(2 * (var(--sep-rule-length) + var(--sep-gap)) + var(--sep-strokes-width));
-  max-width: 100%;
-  margin: 3.5rem auto;
-  background:
-    var(--sep-strokes) center / var(--sep-strokes-width) var(--sep-height) no-repeat,
-    linear-gradient(var(--sep-rule-color), var(--sep-rule-color)) left center / var(--sep-rule-length) 1px no-repeat,
-    linear-gradient(var(--sep-rule-color), var(--sep-rule-color)) right center / var(--sep-rule-length) 1px no-repeat;
-}
-
-[data-theme="dark"] .section-break,
-[data-theme="dark"] .post-content hr:not(.footnotes-sep) {
-  --sep-strokes: url("/assets/img/separator-strokes-dark.svg");
-}
-
 }
 
 .footnote-ref {

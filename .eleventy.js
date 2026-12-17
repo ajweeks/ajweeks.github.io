@@ -84,6 +84,15 @@ module.exports = function (eleventyConfig) {
         description: "AJ Weeks - Personal Website",
     });
 
+    // Poll for file changes in --serve/--watch mode. Native file events can be
+    // unreliable in this repo.
+    eleventyConfig.setChokidarConfig({ usePolling: true, interval: 300 });
+
+    // In --serve, the dev server serves passthrough files straight from their
+    // source paths instead of copying them into _site on every rebuild (copying
+    // ~500 files made each hot reload take seconds). `npm run build` still copies.
+    eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
+
     // Drafts: posts with `draft: true` are rendered by `npm start` but left out
     // of `npm run build` (pages, collections, feed and sitemap).
     eleventyConfig.addPreprocessor("drafts", "*", (data) => {
@@ -102,6 +111,18 @@ module.exports = function (eleventyConfig) {
         dedupeTranslations(api.getFilteredByTag("post")).filter(isNewPost).reverse());
     eleventyConfig.addCollection("oldWritings", (api) =>
         dedupeTranslations(api.getFilteredByTag("post")).filter((p) => !isNewPost(p)).reverse());
+
+    // Estimated reading time of rendered post HTML, in whole minutes. Counts the
+    // main text only: footnotes and collapsed <details> are optional reading.
+    eleventyConfig.addFilter("readingMinutes", (html) => {
+        const text = String(html || "")
+            .replace(/<section class="footnotes">[\s\S]*?<\/section>/g, " ")
+            .replace(/<details\b[\s\S]*?<\/details>/g, " ")
+            .replace(/<sup>[\s\S]*?<\/sup>|<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g, " ")
+            .replace(/<[^>]+>/g, " ");
+        const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+        return Math.max(1, Math.round(words / 220));
+    });
 
     // Passthrough copy for CSS and Images
     eleventyConfig.addPassthroughCopy("src/css");
